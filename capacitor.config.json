@@ -1,0 +1,8 @@
+{
+  "appId": "com.brainhot.encontre",
+  "appName": "Encontre o BrainHot",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
