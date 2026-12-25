@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Encontre o BrainHot</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <!-- TELA INICIAL -->
+    <div id="menu-screen" class="screen active">
+      <div class="title-card">
+        <div class="floating-badge">✨ Edição Especial ✨</div>
+        <h1>Encontre o<br><span>BrainHot!</span></h1>
+        <p class="subtitle">Procure os bichinhos mais fofos e malucos escondidos em 3 mundos mágicos!</p>
+        
+        <div class="level-buttons">
+          <button class="btn-level btn-forest" onclick="startGame(0)">
+            🍄 Floresta Encantada
+            <span class="badge" id="badge-0">0/5</span>
+          </button>
+          <button class="btn-level btn-room" onclick="startGame(1)">
+            🧸 Quarto de Brinquedos
+            <span class="badge" id="badge-1">0/5</span>
+          </button>
+          <button class="btn-level btn-candy" onclick="startGame(2)">
+            🍭 Reino dos Doces
+            <span class="badge" id="badge-2">0/5</span>
+          </button>
+        </div>
+        <button class="btn-sound" id="sound-toggle" onclick="toggleSound()">🔊 Som: Ligado</button>
+      </div>
+    </div>
+
+    <!-- TELA DO JOGO -->
+    <div id="game-screen" class="screen">
+      <header class="hud">
+        <button class="hud-btn" onclick="goMenu()">⬅️</button>
+        <div class="hud-info">
+          <strong id="level-title">Floresta Encantada</strong>
+          <span id="counter-text">Encontrados: 0/5</span>
+        </div>
+        <button class="hud-btn" onclick="useHint()" id="hint-btn" title="Dica">💡</button>
+      </header>
+
+      <div class="scene-viewport" id="scene-viewport">
+        <div class="scene-canvas" id="scene-canvas">
+          <!-- Cenário e BrainHots são gerados aqui pelo game.js -->
+        </div>
+      </div>
+
+      <!-- Barra de BrainHots para encontrar -->
+      <footer class="checklist-bar" id="checklist-bar"></footer>
+    </div>
+
+    <!-- MODAL DE VITÓRIA -->
+    <div id="victory-modal" class="modal hidden">
+      <div class="modal-content">
+        <div class="stars">⭐⭐⭐</div>
+        <h2>Parabéns!</h2>
+        <p id="victory-text">Você encontrou todos os BrainHots!</p>
+        <button class="btn-next" onclick="nextLevel()">Próximo Cenário ➡️</button>
+        <button class="btn-menu-alt" onclick="goMenu()">Voltar ao Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
